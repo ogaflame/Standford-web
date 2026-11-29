@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('standford_theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <title>Standford</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -801,6 +802,12 @@ themeBtn.addEventListener('click', () => {
   try { localStorage.setItem('standford_theme', next); } catch(e){}
   applyTheme(next);
 });
+
+/* 他のツールでテーマを変えて「戻る」で戻ったときも、保存済みのテーマに合わせ直す */
+function syncTheme(){ applyTheme(getMode()); }
+window.addEventListener('pageshow', e => { if(e.persisted) syncTheme(); });
+window.addEventListener('storage', e => { if(e.key === 'standford_theme') syncTheme(); });
+document.addEventListener('visibilitychange', () => { if(!document.hidden) syncTheme(); });
 
 // 初期化
 applyTheme(getMode());
