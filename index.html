@@ -873,8 +873,8 @@ const SLOTS = [
     hint:'地域支援・医薬品供給対応体制加算の実績HTMLファイル',
     match: t => /地域支援|地薬供|医薬品供給対応/.test(t) },
   { id:'goal', key:'standford_goal_file', name:'城西エリア2026年度運営目標', sub:'運営目標',
-    hint:'城西エリア2026年度運営目標のHTMLファイル', first:true,
-    match: t => /運営目標/.test(t) && /城西/.test(t) }
+    hint:'城西エリア運営目標・店舗目標のHTMLファイル', first:true,
+    match: t => /目標/.test((/<title>([^<]*)<\/title>/.exec(t) || [])[1] || '') || /運営目標|店舗目標|エリア目標/.test(t) }
 ];
 const slotOf = id => SLOTS.find(x => x.id === id);
 /* ファイルの中身から種類を判定（店舗実績を先に判定） */
