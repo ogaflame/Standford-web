@@ -875,13 +875,16 @@ window.addEventListener('storage', e => { if(e.key === 'standford_theme') syncTh
 document.addEventListener('visibilitychange', () => { if(!document.hidden) syncTheme(); });
 
 /* ==========================================================================
-   7. 社外秘ファイル置き場（3種類：労務効率・BM・新BM ／ 地域支援・医薬品供給対応体制加算 ／ 城西エリア2026年度運営目標）
+   7. 社外秘ファイル置き場（4種類：年末年始 休業予定 ／ 労務効率・BM・新BM ／ 地域支援・医薬品供給対応体制加算 ／ 城西エリア2026年度運営目標）
    ファイルの中身はこのページのコードに含めず、ドロップされたものをこの端末のブラウザ内にだけ保存する。
    保存期限を過ぎると自動で消える。ページのどこにドロップしても、中身を見て自動で振り分ける。
    振り分けできないときや確実に入れたいときは、入れたい枠に直接ドラッグする。
    ========================================================================== */
 const SECRET_DAYS = 30;               /* 保存する日数 */
 const SLOTS = [
+  { id:'nenmatsu', key:'standford_nenmatsu_file', name:'年末年始 休業予定', sub:'休業予定ビューア',
+    hint:'年末年始 休業予定ビューアのHTMLファイル', first:true,
+    match: t => /年末年始|休業予定/.test((/<title>([^<]*)<\/title>/.exec(t) || [])[1] || '') },
   { id:'jisseki', key:'standford_jisseki_file', name:'労務効率・BM・新BM', sub:'店舗実績',
     hint:'店舗実績のHTMLファイル',
     match: t => /id="(embedded|seed)"/.test(t) && t.includes('jisseki.') },
