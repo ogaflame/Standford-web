@@ -565,6 +565,18 @@ const ITEMS = [
 
   // --- 4. 店舗別（最下部・控えめなリストカード） ---
   {
+    id: 'gyomu-nippo',
+    title: '業務日報',
+    displayTitle: '業務日報',
+    chip: 'システム停止時用',
+    cardStyle: 'doc',
+    category: '店舗別',
+    description: '現金・売上の日次チェックと入力内容の共有・印刷',
+    tone: 5,
+    icon: 'ledger',
+    url: 'https://ogaflame.github.io/Suehiro/'
+  },
+  {
     id: 'inventory-tachikawa',
     title: '店舗在庫【立川南口店】',
     displayTitle: '店舗在庫',
@@ -626,6 +638,7 @@ const ICONS = {
   qa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2.2-2.4 3.7"/><line x1="12" y1="17.5" x2="12.01" y2="17.5"/></svg>',
   sim: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>',
   clip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>',
+  ledger: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8a1 1 0 0 1 1 1v1H7V4a1 1 0 0 1 1-1z"/><path d="M7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1"/><path d="M9 11h6M9 15h6M9 19h3"/></svg>',
   inventory: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
   split: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.2a8 8 0 0 0 0 15.6z"/><path d="M13.7 4.2a8 8 0 0 1 0 15.6z"/></svg>',
   barcode: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9v6M11 9v6M13.5 9v6M16 9v6"/></svg>',
@@ -802,7 +815,7 @@ function render(){
           <span class="section-count">${stores.length} 件</span>
         </div>
         <div class="docs-list">
-          ${stores.map(item => renderStoreCard(item, terms)).join('')}
+          ${stores.map(item => item.cardStyle === 'doc' ? renderDocCard(item, terms) : renderStoreCard(item, terms)).join('')}
         </div>
       </section>`;
   }
